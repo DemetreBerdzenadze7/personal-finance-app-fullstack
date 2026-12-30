@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# env files (secrets)
+.env
+.env.*
+!.env.example
+
+# design files (Frontend Mentor forbids sharing them)
+design/
+*.fig
+*.sketch
+*.xd
+
+# logs
+*.log
+
+# misc
+.DS_Store
