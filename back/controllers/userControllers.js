@@ -1,6 +1,9 @@
 import User from "../models/userModels.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import sendEmail from "../utils/emailService.js";
+import otpEmailTemplate from "../utils/otpEmailTemplate.js";
+import OtpCode from "../models/otpCodeModel.js";
 
 const signUp = async (req, res) => {
   const { name, email, password } = req.body;
@@ -64,4 +67,60 @@ const signIn = async (req, res) => {
     .json({ message: "Signed in successfully!", token, user: userObj });
 };
 
-export { signUp, signIn };
+const forgotPassword = async (req, res) => {
+  const { email } = req.body;
+
+  if (!email || !email.trim())
+    return res.status(400).json({ message: "Email is required!" });
+
+  const user = await User.findOne({ email });
+
+  if (!user)
+    return res
+      .status(404)
+      .json({ message: "No account found with this email!" });
+
+  const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+  const otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
+
+  await OtpCode.deleteMany({ userId: user._id });
+  await OtpCode.create({ userId: user._id, otpCode, otpExpiry });
+
+  await sendEmail(email, "Your password reset code", otpEmailTemplate(otpCode));
+
+  res.json({ message: "Code sent to your email!" });
+};
+
+const resetPassword = async (req, res) => {
+  const { email, otpCode, newPassword } = req.body;
+
+  if (!email || !email.trim())
+    return res.status(400).json({ message: "Email is required!" });
+
+  const user = await User.findOne({ email });
+
+  if (!user)
+    return res
+      .status(404)
+      .json({ message: "No account found with this email!" });
+
+  const code = await OtpCode.findOne({ userId: user._id });
+
+  if (!code || code.otpCode !== otpCode || code.otpExpiry < new Date())
+    return res.status(400).json({ message: "Code is invalid or expired!" });
+
+  if (!newPassword || newPassword.length < 8)
+    return res
+      .status(400)
+      .json({ message: "Password must be at least 8 characters!" });
+
+  const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+  await User.findOneAndUpdate({ email }, { password: hashedPassword });
+
+  await OtpCode.deleteMany({ userId: user._id });
+
+  res.json({ message: "Password updated successfully!" });
+};
+
+export { signUp, signIn, forgotPassword, resetPassword };
