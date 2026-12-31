@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import axios from "axios";
 import { signIn } from "next-auth/react";
+import PasswordField from "@/components/ui/PasswordField";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import TextField from "@/components/ui/TextField";
 import useError, { getErrorMessage } from "@/lib/error";
@@ -67,24 +67,13 @@ export default function SignUpForm() {
           error={errors.email?.message}
           {...register("email")}
         />
-        <TextField
+        <PasswordField
           id="password"
-          type="password"
           label="Create Password"
           autoComplete="new-password"
           error={errors.password?.message}
           {...register("password")}
           helperText="Passwords must be at least 8 characters"
-          icon={
-            <button type="button" aria-label="Show password">
-              <Image
-                src="/images/icon-show-password.svg"
-                alt=""
-                width={16}
-                height={10}
-              />
-            </button>
-          }
         />
       </div>
 
