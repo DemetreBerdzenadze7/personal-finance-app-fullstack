@@ -8,13 +8,13 @@ import { getServerSession } from "next-auth";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import axios from "axios";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 
 const API = process.env.API_URL;
 
 export const metadata: Metadata = { title: "Pots" };
 
-async function GetPots() {
+const fetchPots = cache(async () => {
   await io();
 
   const session = await getServerSession(option);
@@ -26,22 +26,36 @@ async function GetPots() {
   });
 
   const data: Pot[] = response.data;
-  const usedThemes = data.map((pot) => pot.theme);
 
-  return (
-    <AppLayout
-      title="Pots"
-      action={<AddPotButton usedThemes={usedThemes} />}
-    >
-      <PotsContent pots={data} />
-    </AppLayout>
-  );
+  return data;
+});
+
+async function GetPots() {
+  const pots = await fetchPots();
+
+  return <PotsContent pots={pots} />;
+}
+
+async function AddPotAction() {
+  const pots = await fetchPots();
+  const usedThemes = pots.map((pot) => pot.theme);
+
+  return <AddPotButton usedThemes={usedThemes} />;
 }
 
 export default function PotsPage() {
   return (
-    <Suspense>
-      <GetPots />
-    </Suspense>
+    <AppLayout
+      title="Pots"
+      action={
+        <Suspense>
+          <AddPotAction />
+        </Suspense>
+      }
+    >
+      <Suspense>
+        <GetPots />
+      </Suspense>
+    </AppLayout>
   );
 }

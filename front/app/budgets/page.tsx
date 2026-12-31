@@ -6,16 +6,17 @@ import { getServerSession } from "next-auth";
 import { option } from "../api/auth/[...nextauth]/option";
 import { redirect } from "next/navigation";
 import axios from "axios";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { io } from "next/cache";
 import type { BudgetDetails } from "@/types/budgets";
 
 export const metadata: Metadata = { title: "Budgets" };
 
-const API = process.env.NEXT_PUBLIC_API_URL;
+const API = process.env.API_URL;
 
-async function GetBudgets() {
+const fetchBudgets = cache(async () => {
   await io();
+
   const session = await getServerSession(option);
 
   if (!session) redirect("/sign-in");
@@ -25,22 +26,36 @@ async function GetBudgets() {
   });
 
   const data: BudgetDetails[] = response.data;
-  const usedThemes = data.map((budget) => budget.theme);
 
-  return (
-    <AppLayout
-      title="Budgets"
-      action={<AddBudgetButton usedThemes={usedThemes} />}
-    >
-      <BudgetsContent budgets={data} />
-    </AppLayout>
-  );
+  return data;
+});
+
+async function GetBudgets() {
+  const budgets = await fetchBudgets();
+
+  return <BudgetsContent budgets={budgets} />;
+}
+
+async function AddBudgetAction() {
+  const budgets = await fetchBudgets();
+  const usedThemes = budgets.map((budget) => budget.theme);
+
+  return <AddBudgetButton usedThemes={usedThemes} />;
 }
 
 export default function BudgetsPage() {
   return (
-    <Suspense>
-      <GetBudgets />
-    </Suspense>
+    <AppLayout
+      title="Budgets"
+      action={
+        <Suspense>
+          <AddBudgetAction />
+        </Suspense>
+      }
+    >
+      <Suspense>
+        <GetBudgets />
+      </Suspense>
+    </AppLayout>
   );
 }

@@ -25,17 +25,15 @@ async function GetOverview() {
 
   const data = response.data;
 
-  return (
-    <AppLayout title="Overview">
-      <OverviewContent overview={data} />
-    </AppLayout>
-  );
+  return <OverviewContent overview={data} />;
 }
 
 export default function OverviewPage() {
   return (
-    <Suspense>
-      <GetOverview />
-    </Suspense>
+    <AppLayout title="Overview">
+      <Suspense>
+        <GetOverview />
+      </Suspense>
+    </AppLayout>
   );
 }

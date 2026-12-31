@@ -2,8 +2,10 @@ import Budget from "../models/budgetModels.js";
 import Transaction from "../models/transactionModels.js";
 
 const getBudgetsWithSpent = async (userId) => {
-  const budgets = await Budget.find({ userId }).lean();
-  const transactions = await Transaction.find({ userId }).sort("-date");
+  const [budgets, transactions] = await Promise.all([
+    Budget.find({ userId }).lean(),
+    Transaction.find({ userId }).sort("-date"),
+  ]);
 
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
