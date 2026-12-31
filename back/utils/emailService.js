@@ -1,20 +1,22 @@
-import nodemailer from "nodemailer";
-
 const sendEmail = async (email, subject, html) => {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": process.env.BREVO_API_KEY,
+      "Content-Type": "application/json",
     },
+    body: JSON.stringify({
+      sender: { name: "Personal Finance", email: process.env.EMAIL_USER },
+      to: [{ email }],
+      subject,
+      htmlContent: html,
+    }),
   });
 
-  await transporter.sendMail({
-    from: `"Personal Finance" <${process.env.EMAIL_USER}>`,
-    to: email,
-    subject,
-    html,
-  });
+  if (!response.ok) {
+    const { message } = await response.json();
+    throw new Error(`Email was not sent: ${message}`);
+  }
 };
 
 export default sendEmail;
