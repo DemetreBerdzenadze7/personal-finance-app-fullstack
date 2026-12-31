@@ -15,13 +15,11 @@ const getBillsWithSummary = async (userId) => {
   const today = now.getDate();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 
-  // 1. Keep only the newest transaction of every vendor
   const latest = transactions.filter(
     (transaction, index) =>
       transactions.findIndex((el) => el.name === transaction.name) === index,
   );
 
-  // 2. Find the status of every bill
   const bills = latest.map((transaction) => {
     const day = transaction.date.getDate();
 
@@ -39,7 +37,6 @@ const getBillsWithSummary = async (userId) => {
     };
   });
 
-  // 3. Count and add up every group ("due soon" bills are upcoming too)
   const paid = bills.filter((bill) => bill.status === "paid");
   const upcoming = bills.filter((bill) => bill.status !== "paid");
   const dueSoon = bills.filter((bill) => bill.status === "dueSoon");

@@ -10,8 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node --env-file-if-exists=.env server.js",
     "start:dev": "NODE_ENV=development node --env-file=.env --watch-path=. server.js",
-    "start:prod": "NODE_ENV=production node --env-file=.env server.js",
-    "seed": "node --env-file=.env scripts/seedTransactions.js"
+    "start:prod": "NODE_ENV=production node --env-file=.env server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
