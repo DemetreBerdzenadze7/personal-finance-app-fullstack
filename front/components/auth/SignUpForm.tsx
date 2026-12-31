@@ -3,28 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import axios from "axios";
 import { signIn } from "next-auth/react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import TextField from "@/components/ui/TextField";
 import useError, { getErrorMessage } from "@/lib/error";
 import useLoading from "@/lib/loading";
-import { emailRules, nameRules, newPasswordRules } from "@/lib/validation";
+import { signUpSchema, type NewUser } from "@/lib/validation";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
-
-interface NewUser {
-  name: string;
-  email: string;
-  password: string;
-}
 
 export default function SignUpForm() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<NewUser>({
+  } = useForm({
+    resolver: yupResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "" },
   });
 
@@ -61,7 +57,7 @@ export default function SignUpForm() {
           label="Name"
           autoComplete="name"
           error={errors.name?.message}
-          {...register("name", nameRules)}
+          {...register("name")}
         />
         <TextField
           id="email"
@@ -69,7 +65,7 @@ export default function SignUpForm() {
           label="Email"
           autoComplete="email"
           error={errors.email?.message}
-          {...register("email", emailRules)}
+          {...register("email")}
         />
         <TextField
           id="password"
@@ -77,7 +73,7 @@ export default function SignUpForm() {
           label="Create Password"
           autoComplete="new-password"
           error={errors.password?.message}
-          {...register("password", newPasswordRules)}
+          {...register("password")}
           helperText="Passwords must be at least 8 characters"
           icon={
             <button type="button" aria-label="Show password">

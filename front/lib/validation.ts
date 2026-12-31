@@ -1,22 +1,17 @@
-export const nameRules = {
-  validate: (value: string) =>
-    value.trim() !== "" || "Please enter your name!",
-};
+import * as yup from "yup";
 
-export const emailRules = {
-  required: "Please enter your email!",
-  pattern: {
-    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-    message: "Please enter a valid email!",
-  },
-};
+export const signUpSchema = yup.object({
+  name: yup.string().trim().required("Please enter your name!"),
+  email: yup
+    .string()
+    .trim()
+    .required("Please enter your email!")
+    .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email!"),
+  password: yup
+    .string()
+    .required("Please enter a password!")
+    .matches(/\S/, "Please enter a password!")
+    .min(8, "Password must be at least 8 characters!"),
+});
 
-export const newPasswordRules = {
-  required: "Please enter a password!",
-  minLength: {
-    value: 8,
-    message: "Password must be at least 8 characters!",
-  },
-  validate: (value: string) =>
-    value.trim() !== "" || "Please enter a password!",
-};
+export type NewUser = yup.InferType<typeof signUpSchema>;
