@@ -5,6 +5,7 @@ type TextFieldProps = ComponentProps<"input"> & {
   label: string;
   helperText?: string;
   error?: string;
+  startText?: string;
   icon?: ReactNode;
 };
 
@@ -13,6 +14,7 @@ const TextField = ({
   label,
   helperText,
   error,
+  startText,
   icon,
   ...props
 }: TextFieldProps) => {
@@ -31,6 +33,11 @@ const TextField = ({
             : "border-beige-500 focus-within:border-grey-900 hover:not-focus-within:border-grey-500"
         }`}
       >
+        {startText && (
+          <span className="-mr-s50 text-preset-4 text-beige-500">
+            {startText}
+          </span>
+        )}
         <input
           id={id}
           aria-invalid={Boolean(error)}
