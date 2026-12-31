@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import morgan from "morgan";
 import userRoutes from "./routes/userRoutes.js";
 import errorHandling from "./middlewares/errorHandling.js";
@@ -10,6 +11,7 @@ import overviewRoutes from "./routes/overviewRoutes.js";
 
 const app = express();
 
+app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 
 if (process.env.NODE_ENV === "development") app.use(morgan("dev"));

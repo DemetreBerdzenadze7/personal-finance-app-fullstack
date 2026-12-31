@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
+
+  --color-beige-500: #98908b;
+  --color-beige-100: #f8f4f0;
+
+  --color-grey-900: #201f24;
+  --color-grey-500: #696868;
+  --color-grey-300: #b3b3b3;
+  --color-grey-100: #f2f2f2;
+
+  --color-green: #277c78;
+  --color-yellow: #f2cdac;
+  --color-cyan: #82c9d7;
+  --color-navy: #626070;
+  --color-red: #c94736;
+  --color-purple: #826cb0;
+  --color-turquoise: #597c7c;
+  --color-brown: #93674f;
+  --color-magenta: #934f6f;
+  --color-blue: #3f82b2;
+  --color-navy-grey: #97a0ac;
+  --color-army-green: #7f9161;
+  --color-pink: #af81ba;
+  --color-gold: #cab361;
+  --color-orange: #be6c49;
+
+  --text-preset-1: 2rem;
+  --text-preset-1--line-height: 1.2;
+  --text-preset-1--font-weight: 700;
+  --text-preset-2: 1.25rem;
+  --text-preset-2--line-height: 1.2;
+  --text-preset-2--font-weight: 700;
+  --text-preset-3: 1rem;
+  --text-preset-3--line-height: 1.5;
+  --text-preset-3--font-weight: 700;
+  --text-preset-4: 0.875rem;
+  --text-preset-4--line-height: 1.5;
+  --text-preset-4--font-weight: 400;
+  --text-preset-4-bold: 0.875rem;
+  --text-preset-4-bold--line-height: 1.5;
+  --text-preset-4-bold--font-weight: 700;
+  --text-preset-5: 0.75rem;
+  --text-preset-5--line-height: 1.5;
+  --text-preset-5--font-weight: 400;
+  --text-preset-5-bold: 0.75rem;
+  --text-preset-5-bold--line-height: 1.5;
+  --text-preset-5-bold--font-weight: 700;
+
+  --spacing-s50: 0.25rem;
+  --spacing-s100: 0.5rem;
+  --spacing-s150: 0.75rem;
+  --spacing-s200: 1rem;
+  --spacing-s250: 1.25rem;
+  --spacing-s300: 1.5rem;
+  --spacing-s400: 2rem;
+  --spacing-s500: 2.5rem;
+
+  --spacing-field: 2.8125rem;
+  --spacing-auth-card: 35rem;
+  --spacing-auth-panel: 37.5rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-public-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-beige-100 font-sans text-preset-4 text-grey-900;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  button {
+    @apply cursor-pointer;
+  }
 }
