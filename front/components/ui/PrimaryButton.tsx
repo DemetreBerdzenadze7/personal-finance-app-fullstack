@@ -1,12 +1,14 @@
 import type { ComponentProps } from "react";
 
 type PrimaryButtonProps = ComponentProps<"button"> & {
-  variant?: "primary" | "destroy";
+  variant?: "primary" | "secondary" | "destroy";
 };
 
 const variants = {
-  primary: "bg-grey-900 hover:bg-grey-500 disabled:bg-grey-500",
-  destroy: "bg-red hover:bg-red/80 disabled:bg-red/80",
+  primary: "px-s200 bg-grey-900 text-white hover:bg-grey-500 disabled:bg-grey-500",
+  secondary:
+    "px-s100 bg-beige-100 text-grey-900 hover:bg-white hover:inset-ring hover:inset-ring-beige-500",
+  destroy: "px-s200 bg-red text-white hover:bg-red/80 disabled:bg-red/80",
 };
 
 const PrimaryButton = ({
@@ -16,7 +18,7 @@ const PrimaryButton = ({
 }: PrimaryButtonProps) => {
   return (
     <button
-      className={`w-full rounded-control p-s200 text-preset-4-bold text-white transition-colors disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grey-900 ${variants[variant]}`}
+      className={`w-full rounded-control py-s200 text-preset-4-bold transition-colors disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grey-900 ${variants[variant]}`}
       {...props}
     >
       {children}
