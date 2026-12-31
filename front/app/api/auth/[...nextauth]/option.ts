@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
 
 const API = process.env.API_URL;
+const SEVEN_DAYS = 7 * 24 * 60 * 60;
 
 export const option: NextAuthOptions = {
   providers: [
@@ -35,7 +36,7 @@ export const option: NextAuthOptions = {
     }),
   ],
 
-  session: { maxAge: 7 * 24 * 60 * 60 },
+  session: { maxAge: SEVEN_DAYS },
 
   pages: { signIn: "/sign-in" },
 
@@ -45,6 +46,7 @@ export const option: NextAuthOptions = {
         token.sub = user.id;
         token.email = user.email;
         token.accessToken = user.token;
+        token.expiresAt = Date.now() + SEVEN_DAYS * 1000;
       }
 
       return token;

@@ -5,13 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import { navLinks } from "@/lib/navigation";
+import { useSidebar } from "./SidebarProvider";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { isMinimized, toggleSidebar } = useSidebar();
 
   return (
     <aside
-      data-minimized={false}
+      data-minimized={isMinimized}
       className="group sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col gap-s300 overflow-y-auto rounded-r-2xl bg-grey-900 pb-s300 transition-[width] data-[minimized=true]:w-sidebar-min wide:flex"
     >
       <div className="px-s400 py-s500">
@@ -63,7 +65,8 @@ export default function Sidebar() {
 
       <button
         type="button"
-        aria-label="Minimize menu"
+        aria-label={isMinimized ? "Expand menu" : "Minimize menu"}
+        onClick={toggleSidebar}
         className="flex items-center gap-s200 px-s400 py-s200 text-preset-3 text-grey-300 transition-colors hover:text-grey-100"
       >
         <Icon
