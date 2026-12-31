@@ -16,7 +16,7 @@ export default function CardHeader({ title, linkText, href }: CardHeaderProps) {
         className="flex items-center gap-s150 text-grey-500 transition-colors hover:text-grey-900"
       >
         {linkText}
-        <Icon src="/images/icon-caret-right.svg" className="size-s150" />
+        <Icon src="/images/icon-caret-right.svg" size="size-s150" />
       </Link>
     </div>
   );

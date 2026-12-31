@@ -67,11 +67,17 @@
   --spacing-donut: 15rem;
   --spacing-donut-ring: 11.75rem;
   --spacing-donut-hole: 10.125rem;
+  --spacing-search: 20rem;
+  --spacing-select-sm: 7.125rem;
+  --spacing-select-lg: 11.0625rem;
+  --spacing-dropdown: 18.75rem;
   --spacing-auth-card: 35rem;
   --spacing-auth-panel: 37.5rem;
 
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;
+
+  --shadow-dropdown: 0 4px 24px rgb(0 0 0 / 0.25);
 }
 
 @theme inline {

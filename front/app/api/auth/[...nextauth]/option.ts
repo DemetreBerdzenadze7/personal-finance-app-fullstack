@@ -28,8 +28,7 @@ export const option: NextAuthOptions = {
             email: user.email,
             token,
           };
-        } catch (error) {
-          console.log(error);
+        } catch {
           return null;
         }
       },
