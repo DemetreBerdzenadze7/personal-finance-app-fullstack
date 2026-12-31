@@ -1,16 +1,56 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import axios from "axios";
 import ColorItem from "@/components/ui/ColorItem";
+import DeleteModal from "@/components/ui/DeleteModal";
 import OptionsMenu from "@/components/ui/OptionsMenu";
+import useError, { getErrorMessage } from "@/lib/error";
 import { formatCurrency } from "@/lib/format";
+import useLoading from "@/lib/loading";
 import type { BudgetDetails } from "@/types/budgets";
+import BudgetFormModal from "./BudgetFormModal";
 import LatestSpending from "./LatestSpending";
 
-export default function BudgetCard({ budget }: { budget: BudgetDetails }) {
+const API = process.env.NEXT_PUBLIC_API_URL;
+
+interface BudgetCardProps {
+  budget: BudgetDetails;
+  usedThemes: string[];
+}
+
+export default function BudgetCard({ budget, usedThemes }: BudgetCardProps) {
+  const router = useRouter();
+  const { data: session } = useSession();
+  const { error, setError } = useError();
+  const { loading, setLoading } = useLoading();
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
   const { category, maximum, theme, spent, latestTransactions } = budget;
 
   const percent = Math.min((spent / maximum) * 100, 100);
   const remaining = Math.max(maximum - spent, 0);
+
+  const handleDelete = async () => {
+    setError("");
+    setLoading(true);
+
+    try {
+      await axios.delete(`${API}/budget/${budget._id}`, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
+
+      router.refresh();
+      setIsDeleteOpen(false);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section className="flex flex-col gap-s250 rounded-card bg-white px-s250 py-s300 tablet:p-s400">
@@ -23,7 +63,14 @@ export default function BudgetCard({ budget }: { budget: BudgetDetails }) {
           />
           <h2 className="truncate text-preset-2">{category}</h2>
         </div>
-        <OptionsMenu name="Budget" />
+        <OptionsMenu
+          name="Budget"
+          onEdit={() => setIsEditOpen(true)}
+          onDelete={() => {
+            setError("");
+            setIsDeleteOpen(true);
+          }}
+        />
       </div>
 
       <div className="flex flex-col gap-s200">
@@ -51,6 +98,25 @@ export default function BudgetCard({ budget }: { budget: BudgetDetails }) {
       </div>
 
       <LatestSpending category={category} transactions={latestTransactions} />
+
+      {isEditOpen && (
+        <BudgetFormModal
+          budget={budget}
+          usedThemes={usedThemes}
+          onClose={() => setIsEditOpen(false)}
+        />
+      )}
+
+      {isDeleteOpen && (
+        <DeleteModal
+          name={category}
+          type="budget"
+          loading={loading}
+          error={error}
+          onConfirm={handleDelete}
+          onClose={() => setIsDeleteOpen(false)}
+        />
+      )}
     </section>
   );
 }

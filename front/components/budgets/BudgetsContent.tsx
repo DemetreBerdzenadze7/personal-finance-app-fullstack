@@ -15,13 +15,19 @@ export default function BudgetsContent({
     );
   }
 
+  const usedThemes = budgets.map((budget) => budget.theme);
+
   return (
     <div className="grid gap-s300 wide:grid-cols-[428fr_608fr] wide:items-start">
       <SpendingSummary budgets={budgets} />
 
       <div className="flex min-w-0 flex-col gap-s300">
         {budgets.map((budget) => (
-          <BudgetCard key={budget._id} budget={budget} />
+          <BudgetCard
+            key={budget._id}
+            budget={budget}
+            usedThemes={usedThemes}
+          />
         ))}
       </div>
     </div>

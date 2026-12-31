@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import axios from "axios";
 import { Suspense } from "react";
 import { io } from "next/cache";
+import type { BudgetDetails } from "@/types/budgets";
 
 export const metadata: Metadata = { title: "Budgets" };
 
@@ -23,10 +24,14 @@ async function GetBudgets() {
     headers: { Authorization: `Bearer ${session.accessToken}` },
   });
 
-  const data = response.data;
+  const data: BudgetDetails[] = response.data;
+  const usedThemes = data.map((budget) => budget.theme);
 
   return (
-    <AppLayout title="Budgets" action={<AddBudgetButton />}>
+    <AppLayout
+      title="Budgets"
+      action={<AddBudgetButton usedThemes={usedThemes} />}
+    >
       <BudgetsContent budgets={data} />
     </AppLayout>
   );

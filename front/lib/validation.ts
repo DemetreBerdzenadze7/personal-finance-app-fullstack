@@ -21,5 +21,16 @@ export const signInSchema = yup.object({
   password: yup.string().required("Please enter your password!"),
 });
 
+export const budgetSchema = yup.object({
+  category: yup.string().required("Please choose a category!"),
+  maximum: yup
+    .number()
+    .typeError("Please enter a number!")
+    .required("Please enter a maximum!")
+    .min(1, "Maximum must be at least 1!"),
+  theme: yup.string().required("Please choose a theme!"),
+});
+
 export type NewUser = yup.InferType<typeof signUpSchema>;
 export type UserCredentials = yup.InferType<typeof signInSchema>;
+export type BudgetValues = yup.InferType<typeof budgetSchema>;
