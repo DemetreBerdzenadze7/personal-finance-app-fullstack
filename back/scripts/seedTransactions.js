@@ -38,7 +38,13 @@ const seedTransactions = async () => {
   }));
   await Transaction.insertMany(transactions);
 
-  console.log(`${transactions.length} transactions added!`);
+  // 5. Set the starting balance
+  user.balance = data.balance;
+  await user.save();
+
+  console.log(
+    `${transactions.length} transactions added, balance is ${user.balance.current}!`,
+  );
 };
 
 try {
