@@ -4,6 +4,11 @@ import jwt from "jsonwebtoken";
 import sendEmail from "../utils/emailService.js";
 import otpEmailTemplate from "../utils/otpEmailTemplate.js";
 import OtpCode from "../models/otpCodeModel.js";
+import Transaction from "../models/transactionModels.js";
+import {
+  createSampleTransactions,
+  sampleBalance,
+} from "../utils/sampleTransactions.js";
 
 const signUp = async (req, res) => {
   const { name, email, password } = req.body;
@@ -27,11 +32,14 @@ const signUp = async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  await User.create({
+  const user = await User.create({
     name,
     email,
     password: hashedPassword,
+    balance: sampleBalance,
   });
+
+  await Transaction.insertMany(createSampleTransactions(user._id));
 
   res.status(201).json({ message: "Account created successfully!" });
 };
