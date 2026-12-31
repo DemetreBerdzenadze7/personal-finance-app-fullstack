@@ -3,6 +3,7 @@
 @theme {
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 64rem;
+  --breakpoint-wide: 80rem;
 
   --color-beige-500: #98908b;
   --color-beige-100: #f8f4f0;
@@ -60,6 +61,12 @@
   --spacing-s500: 2.5rem;
 
   --spacing-field: 2.8125rem;
+  --spacing-sidebar: 18.75rem;
+  --spacing-sidebar-min: 5.5rem;
+  --spacing-content: 79.5rem;
+  --spacing-donut: 15rem;
+  --spacing-donut-ring: 11.75rem;
+  --spacing-donut-hole: 10.125rem;
   --spacing-auth-card: 35rem;
   --spacing-auth-panel: 37.5rem;
 
