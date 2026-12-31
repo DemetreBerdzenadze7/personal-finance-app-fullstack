@@ -97,6 +97,11 @@ const resetPassword = async (req, res) => {
   if (!email || !email.trim())
     return res.status(400).json({ message: "Email is required!" });
 
+  if (!newPassword || newPassword.length < 8)
+    return res
+      .status(400)
+      .json({ message: "Password must be at least 8 characters!" });
+
   const user = await User.findOne({ email });
 
   if (!user)
@@ -104,15 +109,13 @@ const resetPassword = async (req, res) => {
       .status(404)
       .json({ message: "No account found with this email!" });
 
-  const code = await OtpCode.findOne({ userId: user._id });
+  const code = await OtpCode.findOneAndUpdate(
+    { userId: user._id, attempts: { $lt: 5 } },
+    { $inc: { attempts: 1 } },
+  );
 
   if (!code || code.otpCode !== otpCode || code.otpExpiry < new Date())
     return res.status(400).json({ message: "Code is invalid or expired!" });
-
-  if (!newPassword || newPassword.length < 8)
-    return res
-      .status(400)
-      .json({ message: "Password must be at least 8 characters!" });
 
   const hashedPassword = await bcrypt.hash(newPassword, 10);
 

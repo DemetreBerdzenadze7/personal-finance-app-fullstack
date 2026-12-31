@@ -8,6 +8,7 @@ const otpCodeSchema = new mongoose.Schema({
   },
   otpCode: { type: String, required: [true, "OTP code is required!"] },
   otpExpiry: { type: Date, required: [true, "OTP expiry is required!"] },
+  attempts: { type: Number, default: 0 },
 });
 
 const OtpCode = mongoose.model("OtpCode", otpCodeSchema);
