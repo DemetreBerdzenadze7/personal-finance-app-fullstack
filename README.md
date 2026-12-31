@@ -2,6 +2,8 @@
 
 A full-stack web app for keeping track of money: see your balance, follow your spending, set monthly budgets and save towards goals in pots.
 
+**[Open the live app](https://personal-finance-app-fullstack-tan.vercel.app)** (the first load can take up to a minute, because the free server sleeps when nobody uses it)
+
 ![Overview page with balance, pots, budgets, transactions and recurring bills](docs/screenshots/overview.png)
 
 The visual design comes from the [Frontend Mentor](https://www.frontendmentor.io) "Personal finance app" challenge. The API, database, authentication, password reset emails and automated tests are additions to it.
@@ -33,6 +35,7 @@ The visual design comes from the [Frontend Mentor](https://www.frontendmentor.io
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, NextAuth, React Hook Form, Yup
 - **Backend:** Node.js, Express 5, MongoDB with Mongoose, JWT, bcrypt, Brevo email API
 - **Tests:** Vitest, React Testing Library, Playwright
+- **Hosting:** Vercel for the website, Render for the API, MongoDB Atlas for the database
 
 ## How it works
 
