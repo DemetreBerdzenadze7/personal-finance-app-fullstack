@@ -70,6 +70,12 @@ export default function SignInForm() {
           error={errors.password?.message}
           {...register("password")}
         />
+        <Link
+          href="/forgot-password"
+          className="self-end text-preset-5-bold text-grey-500 underline-offset-2 hover:text-grey-900 hover:underline"
+        >
+          Forgot password?
+        </Link>
       </div>
 
       {error && (
