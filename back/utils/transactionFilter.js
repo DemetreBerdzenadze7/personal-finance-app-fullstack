@@ -9,7 +9,9 @@ const transactionFilter = async (req) => {
     if (!req.query[el]) return;
 
     if (el === "search") {
-      filter.name = { $regex: req.query.search, $options: "i" };
+      // Put a backslash before special characters, so "(" is searched as plain text
+      const search = req.query.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.name = { $regex: search, $options: "i" };
     } else {
       filter[el] = req.query[el];
     }

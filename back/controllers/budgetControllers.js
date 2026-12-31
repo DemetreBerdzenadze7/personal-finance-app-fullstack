@@ -1,41 +1,10 @@
 import Budget from "../models/budgetModels.js";
-import Transaction from "../models/transactionModels.js";
+import getBudgetsWithSpent from "../utils/budgetsWithSpent.js";
 
 const getBudget = async (req, res) => {
-  const budgets = await Budget.find({ userId: req.user.id }).lean();
-  const transactions = await Transaction.find({ userId: req.user.id }).sort(
-    "-date",
-  );
+  const budgets = await getBudgetsWithSpent(req.user.id);
 
-  const now = new Date();
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-  const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-
-  const budgetsWithSpent = budgets.map((budget) => {
-    const categoryTransactions = transactions.filter(
-      (transaction) => transaction.category === budget.category,
-    );
-
-    const monthExpenses = categoryTransactions.filter(
-      (transaction) =>
-        transaction.date >= monthStart &&
-        transaction.date < nextMonthStart &&
-        transaction.amount < 0,
-    );
-
-    const total = monthExpenses.reduce(
-      (sum, transaction) => sum + transaction.amount,
-      0,
-    );
-
-    return {
-      ...budget,
-      spent: Math.abs(total),
-      latestTransactions: categoryTransactions.slice(0, 3),
-    };
-  });
-
-  res.json(budgetsWithSpent);
+  res.json(budgets);
 };
 
 const createBudget = async (req, res) => {
