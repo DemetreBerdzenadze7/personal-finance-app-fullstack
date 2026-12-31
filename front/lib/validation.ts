@@ -31,6 +31,30 @@ export const budgetSchema = yup.object({
   theme: yup.string().required("Please choose a theme!"),
 });
 
+export const potSchema = yup.object({
+  name: yup
+    .string()
+    .trim()
+    .required("Please enter a pot name!")
+    .max(30, "Name must be at most 30 characters!"),
+  target: yup
+    .number()
+    .typeError("Please enter a number!")
+    .required("Please enter a target!")
+    .min(1, "Target must be at least 1!"),
+  theme: yup.string().required("Please choose a theme!"),
+});
+
+export const moneySchema = yup.object({
+  amount: yup
+    .number()
+    .typeError("Please enter a number!")
+    .required("Please enter an amount!")
+    .min(1, "Amount must be at least 1!"),
+});
+
 export type NewUser = yup.InferType<typeof signUpSchema>;
 export type UserCredentials = yup.InferType<typeof signInSchema>;
 export type BudgetValues = yup.InferType<typeof budgetSchema>;
+export type PotValues = yup.InferType<typeof potSchema>;
+export type MoneyValues = yup.InferType<typeof moneySchema>;

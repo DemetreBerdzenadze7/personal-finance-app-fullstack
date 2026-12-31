@@ -26,9 +26,13 @@ async function GetPots() {
   });
 
   const data: Pot[] = response.data;
+  const usedThemes = data.map((pot) => pot.theme);
 
   return (
-    <AppLayout title="Pots" action={<AddPotButton />}>
+    <AppLayout
+      title="Pots"
+      action={<AddPotButton usedThemes={usedThemes} />}
+    >
       <PotsContent pots={data} />
     </AppLayout>
   );

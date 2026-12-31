@@ -10,10 +10,12 @@ export default function PotsContent({ pots }: { pots: Pot[] }) {
     );
   }
 
+  const usedThemes = pots.map((pot) => pot.theme);
+
   return (
     <div className="grid gap-s300 wide:grid-cols-2">
       {pots.map((pot) => (
-        <PotCard key={pot._id} pot={pot} />
+        <PotCard key={pot._id} pot={pot} usedThemes={usedThemes} />
       ))}
     </div>
   );
